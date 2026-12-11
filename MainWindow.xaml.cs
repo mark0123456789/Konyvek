@@ -58,5 +58,126 @@ namespace Konyvek
                 return false;
             }
         }
+        private bool TryGetBook(out könyv ujKonyv)
+        {
+            ujKonyv = null;
+
+            if (string.IsNullOrWhiteSpace(TitleTextBox.Text))
+            {
+                MessageBox.Show("Add meg a könyv címét!");
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(AuthorTextBox.Text))
+            {
+                MessageBox.Show("Add meg a szerzőt!");
+                return false;
+            }
+
+            if (!int.TryParse(PagesTextBox.Text, out int oldalszam)
+                || oldalszam <= 0)
+            {
+                MessageBox.Show("Az oldalszám nem megfelelő!");
+                return false;
+            }
+
+            if (!int.TryParse(YearTextBox.Text, out int ev)
+                || ev <= 0)
+            {
+                MessageBox.Show("A kiadás éve nem megfelelő!");
+                return false;
+            }
+
+            if (!int.TryParse(PriceTextBox.Text, out int ar)
+                || ar < 0)
+            {
+                MessageBox.Show("Az ár nem megfelelő!");
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(PublisherTextBox.Text))
+            {
+                MessageBox.Show("Add meg a kiadó nevét!");
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(CountryTextBox.Text))
+            {
+                MessageBox.Show("Add meg a kiadó országát!");
+                return false;
+            }
+
+
+            var szerzok = AuthorTextBox.Text
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(x => x.Trim())
+                .Where(x => x.Length > 0)
+                .ToList();
+
+
+            var kategoriak = CategoryTextBox.Text
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(x => x.Trim())
+                .Where(x => x.Length > 0)
+                .ToList();
+
+
+            kiado ujKiado = new kiado(
+                PublisherTextBox.Text.Trim(),
+                ev,
+                CountryTextBox.Text.Trim()
+            );
+
+
+            ujKonyv = new könyv(
+                TitleTextBox.Text.Trim(),
+                szerzok,
+                oldalszam,
+                kategoriak,
+                ujKiado,
+                ar,
+                CompletedCheckBox.IsChecked == true
+            );
+
+            return true;
+        }
+        private void AddButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (!TryGetBook(out könyv ujKonyv))
+                return;
+
+            könyvek.Add(ujKonyv);
+
+            Save();
+
+            BooksDataGrid.SelectedItem = ujKonyv;
+
+            MessageBox.Show("A könyv sikeresen hozzáadva!");
+        }
+        private void BooksDataGrid_SelectionChanged(
+            object sender,
+            System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (BooksDataGrid.SelectedItem is könyv k)
+            {
+                TitleTextBox.Text = k.cim;
+
+                AuthorTextBox.Text = string.Join(", ", k.szerzok);
+
+                PagesTextBox.Text = k.oldalszam.ToString();
+
+                CategoryTextBox.Text = string.Join(", ", k.kategoriak);
+
+                PublisherTextBox.Text = k.kiado.nev;
+
+                YearTextBox.Text = k.kiado.kiadas_ev.ToString();
+
+                CountryTextBox.Text = k.kiado.orszag;
+
+                PriceTextBox.Text = k.ar.ToString();
+
+                CompletedCheckBox.IsChecked = k.elkeszult;
+            }
+        }
     }
 }
