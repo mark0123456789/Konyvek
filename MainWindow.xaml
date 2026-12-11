@@ -15,7 +15,73 @@
 
         <StackPanel Grid.Column="0" Margin="5">
 
-           
+            <TextBlock Text="KÖNYV ADATAI"
+            FontSize="22"
+            FontWeight="Bold"
+            Margin="0,0,0,20"/>
+
+            <TextBlock Text="Könyv címe:"/>
+            <TextBox x:Name="TitleTextBox"
+          Margin="0,5,0,12"/>
+
+            <TextBlock Text="Szerzők (vesszővel elválasztva):"/>
+            <TextBox x:Name="AuthorTextBox"
+          Margin="0,5,0,12"/>
+
+            <TextBlock Text="Oldalszám:"/>
+            <TextBox x:Name="PagesTextBox"
+          Margin="0,5,0,12"/>
+
+            <TextBlock Text="Kategóriák (vesszővel elválasztva):"/>
+            <TextBox x:Name="CategoryTextBox"
+          Margin="0,5,0,12"/>
+
+            <Separator Margin="0,10"/>
+
+            <TextBlock Text="KIADÓ ADATAI"
+            FontSize="18"
+            FontWeight="Bold"
+            Margin="0,5,0,15"/>
+
+            <TextBlock Text="Kiadó neve:"/>
+            <TextBox x:Name="PublisherTextBox"
+          Margin="0,5,0,12"/>
+
+            <TextBlock Text="Kiadás éve:"/>
+            <TextBox x:Name="YearTextBox"
+          Margin="0,5,0,12"/>
+
+            <TextBlock Text="Ország:"/>
+            <TextBox x:Name="CountryTextBox"
+          Margin="0,5,0,12"/>
+
+            <TextBlock Text="Ár (Ft):"/>
+            <TextBox x:Name="PriceTextBox"
+          Margin="0,5,0,12"/>
+
+            <CheckBox x:Name="CompletedCheckBox"
+           Content="Elkészült"
+           Margin="0,5,0,15"/>
+
+            <Button Content="Új könyv hozzáadása"
+         Height="35"
+         Margin="0,5"
+         Click="AddButton_Click"/>
+
+            <Button Content="Kiválasztott könyv módosítása"
+         Height="35"
+         Margin="0,5"
+         Click="UpdateButton_Click"/>
+
+            <Button Content="Kiválasztott könyv törlése"
+         Height="35"
+         Margin="0,5"
+         Click="DeleteButton_Click"/>
+
+            <Button Content="Mezők ürítése"
+         Height="35"
+         Margin="0,5"
+         Click="ClearButton_Click"/>
 
         </StackPanel>
 
