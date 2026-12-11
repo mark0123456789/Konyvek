@@ -179,5 +179,31 @@ namespace Konyvek
                 CompletedCheckBox.IsChecked = k.elkeszult;
             }
         }
+        private void UpdateButton_Click(object sender, RoutedEventArgs e)
+        {
+            var k = BooksDataGrid.SelectedItem as könyv;
+            if (k == null)
+            {
+                MessageBox.Show("Először válassz ki egy könyvet!");
+                return;
+            }
+
+            if (!TryGetBook(out könyv ujKonyv))
+                return;
+
+            k.cim = ujKonyv.cim;
+            k.szerzok = ujKonyv.szerzok;
+            k.oldalszam = ujKonyv.oldalszam;
+            k.kategoriak = ujKonyv.kategoriak;
+            k.kiado = ujKonyv.kiado;
+            k.ar = ujKonyv.ar;
+            k.elkeszult = ujKonyv.elkeszult;
+
+            BooksDataGrid.Items.Refresh();
+
+            Save();
+
+            MessageBox.Show("A könyv sikeresen módosítva!");
+        }
     }
 }
