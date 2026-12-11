@@ -205,5 +205,34 @@ namespace Konyvek
 
             MessageBox.Show("A könyv sikeresen módosítva!");
         }
+
+        private void DeleteButton_Click(object sender, RoutedEventArgs e)
+        {
+            var k = BooksDataGrid.SelectedItem as könyv;
+            if (k == null)
+            {
+                MessageBox.Show("Először válassz ki egy könyvet!");
+                return;
+            }
+
+            MessageBoxResult eredmeny = MessageBox.Show(
+                "Biztosan törölni szeretnéd ezt a könyvet?",
+                "Törlés megerősítése",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question
+            );
+
+            if (eredmeny == MessageBoxResult.Yes)
+            {
+                könyvek.Remove(k);
+
+                Save();
+
+                ClearFields();
+
+                MessageBox.Show("A könyv sikeresen törölve!");
+            }
+        }
+
     }
 }
