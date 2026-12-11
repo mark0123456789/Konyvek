@@ -233,6 +233,24 @@ namespace Konyvek
                 MessageBox.Show("A könyv sikeresen törölve!");
             }
         }
+        private void ClearButton_Click(object sender, RoutedEventArgs e)
+        {
+            BooksDataGrid.SelectedItem = null;
+            ClearFields();
+        }
 
+        private void ClearFields()
+        {
+            TitleTextBox.Clear();
+            AuthorTextBox.Clear();
+            PagesTextBox.Clear();
+            CategoryTextBox.Clear();
+            PublisherTextBox.Clear();
+            YearTextBox.Clear();
+            CountryTextBox.Clear();
+            PriceTextBox.Clear();
+
+            CompletedCheckBox.IsChecked = false;
+        }
     }
 }
